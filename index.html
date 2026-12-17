@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViceGrief Forum — форум сообщества Minecraft-сервера</title>
+<meta name="description" content="Форум ViceGrief: новости сервера, заявки в стафф, разбаны, помощь и общение игроков.">
+<style>
+:root{
+  --bg:#0c0f15;
+  --bg-soft:#111621;
+  --panel:#151b27;
+  --panel-2:#1a2130;
+  --line:#273144;
+  --line-soft:#1d2636;
+  --text:#e9edf3;
+  --muted:#8e9bb0;
+  --accent:#ff6a3d;
+  --accent-ink:#1b0d07;
+  --accent-soft:rgba(255,106,61,.14);
+  --mint:#63dfc0;
+  --violet:#a78bfa;
+  --danger:#ff7a7a;
+  --radius:14px;
+  --font-head:"Bahnschrift","Segoe UI Semibold","Segoe UI",system-ui,sans-serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(255,106,61,.10),transparent 60%),
+    radial-gradient(700px 420px at -10% 15%,rgba(99,223,192,.06),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:15.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:.01em;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:50;font-weight:600}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(12,15,21,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.header-inner{
+  max-width:1220px;margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;gap:26px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{display:block;width:36px;height:36px;flex:none}
+.brand-name{font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:.03em;line-height:1}
+.brand-name small{display:block;font-family:var(--font-body);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav-btn{
+  background:none;border:0;color:var(--muted);padding:8px 13px;border-radius:9px;
+  font-weight:600;font-size:14.5px;
+}
+.nav-btn:hover{color:var(--text);background:var(--panel)}
+.nav-btn.is-active{color:var(--text);background:var(--panel-2)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:10px;border:1px solid transparent;padding:9px 16px;
+  font-weight:600;font-size:14.5px;line-height:1.2;transition:transform .12s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#ff825c}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{background:var(--panel);border-color:#3a4760}
+.btn-sm{padding:7px 12px;font-size:13.5px;border-radius:8px}
+
+/* layout */
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.view{animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);
+  gap:34px;align-items:end;padding:46px 0 34px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.kicker::before{content:"";width:7px;height:7px;background:var(--mint);border-radius:2px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.01em;font-weight:700;text-transform:uppercase}
+.hero h1 .hl{color:var(--accent)}
+.lead{max-width:52ch;color:#b6c1d2;font-size:17px;margin:18px 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.server-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;position:relative;overflow:hidden;
+}
+.server-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--violet));
+}
+.server-top{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(99,223,192,.14)}
+.server-ip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.server-ip code{
+  font-family:Consolas,"Cascadia Mono",monospace;font-size:18px;color:var(--text);
+  background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:8px;padding:8px 11px;
+  overflow-wrap:anywhere;
+}
+.server-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;color:var(--muted);font-size:13.5px}
+.server-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13.5px}
+
+/* workspace */
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr) 252px;gap:26px;padding-bottom:56px;align-items:start}
+.cats h2,.rail-card h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-family:var(--font-body);font-weight:700}
+.cat-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;
+  background:none;border:1px solid transparent;border-radius:10px;padding:9px 11px;margin-bottom:3px;
+  color:#b7c2d3;font-weight:600;font-size:14.5px;
+}
+.cat-btn:hover{background:var(--panel);color:var(--text)}
+.cat-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:rgba(255,106,61,.35);color:var(--text)}
+.cat-btn .count{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--bg-soft);border-radius:20px;padding:1px 8px;min-width:26px;text-align:center}
+.cat-btn[aria-pressed="true"] .count{color:var(--accent)}
+.side-note{margin-top:22px;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px}
+.side-note strong{display:block;color:var(--text);margin-bottom:4px;font-size:14px}
+.side-note p{margin:0}
+
+.feed-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.feed-head h2{font-size:27px}
+.muted{color:var(--muted);margin:4px 0 0;font-size:14px}
+.feed-tools{display:flex;gap:8px;flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center}
+.search input{
+  width:210px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px 9px 34px;font-size:14px;
+}
+.search input::placeholder{color:#6f7d92}
+.search svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.sort select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+.result-count{color:var(--muted);font-size:13px;margin:0 0 10px}
+
+.topics{display:flex;flex-direction:column;gap:10px}
+.topic-card{
+  display:flex;gap:16px;align-items:center;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--line-soft);border-left:3px solid transparent;
+  border-radius:12px;padding:15px 18px;transition:border-color .15s ease,background .15s ease;
+}
+.topic-card:hover{border-color:var(--line);background:var(--panel-2)}
+.topic-card.is-pinned{border-left-color:var(--accent)}
+.topic-main{min-width:0}
+.topic-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:var(--bg-soft);color:var(--muted)}
+.badge-news{color:var(--mint);background:rgba(99,223,192,.12)}
+.badge-apps{color:var(--accent);background:rgba(255,106,61,.13)}
+.badge-help{color:#8fb8ff;background:rgba(143,184,255,.12)}
+.badge-talk{color:var(--violet);background:rgba(167,139,250,.14)}
+.pin{font-size:11.5px;color:var(--muted)}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.topic-card h3{font-size:17px;line-height:1.3;font-family:var(--font-body);font-weight:600}
+.topic-link{background:none;border:0;padding:0;text-align:left;color:var(--text);font-weight:600}
+.topic-link:hover{color:var(--accent);text-decoration:underline}
+.topic-excerpt{margin:5px 0 9px;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.topic-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--muted);font-size:12.5px}
+.avatar{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0d1016;background:var(--av,var(--mint));flex:none}
+.topic-count{flex:none;text-align:center;min-width:60px;color:var(--muted);font-size:11.5px;border-left:1px solid var(--line-soft);padding-left:14px}
+.topic-count strong{display:block;font-family:var(--font-head);font-size:20px;color:var(--text);line-height:1.15}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);margin-bottom:4px;font-size:16px}
+
+.rail{display:flex;flex-direction:column;gap:14px}
+.rail-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:16px}
+.stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.stats div{background:var(--bg-soft);border-radius:9px;padding:9px 10px}
+.stats dt{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stats dd{margin:2px 0 0;font-family:var(--font-head);font-size:21px;color:var(--text)}
+.rail-card ol{margin:0;padding-left:18px;color:#b7c2d3;font-size:13.5px}
+.rail-card li{margin-bottom:7px}
+.rail-card li:last-child{margin-bottom:0}
+
+/* topic view */
+.back-link{background:none;border:0;color:var(--muted);padding:8px 0;font-weight:600;font-size:14px;margin:22px 0 8px;display:inline-block}
+.back-link:hover{color:var(--text)}
+.topic-full{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 28px}
+.topic-full h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:8px 0 12px;max-width:30ch}
+.topic-full .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.topic-body{padding-top:16px;color:#cdd6e3;font-size:16px;max-width:74ch;overflow-wrap:anywhere}
+.topic-body br{display:block;content:"";margin-bottom:4px}
+.replies{margin-top:26px}
+.replies h2{font-size:21px;margin-bottom:12px}
+.replies h2 span{color:var(--muted);font-weight:400;font-size:15px;margin-left:4px}
+.reply-list{display:flex;flex-direction:column;gap:10px}
+.reply{background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+.reply-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.reply-head strong{color:var(--text);font-size:14px}
+.reply p{margin:0;color:#c7d1df;overflow-wrap:anywhere;white-space:pre-wrap}
+.reply-form{margin-top:22px;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:18px}
+.reply-form h3{font-size:16px;margin-bottom:12px;font-family:var(--font-body)}
+.field{margin-bottom:12px;display:flex;flex-direction:column;gap:5px}
+.field label{font-size:13px;font-weight:600;color:#b7c2d3}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;font-size:14.5px;
+}
+.field textarea{resize:vertical;min-height:86px}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--danger)}
+.locked-note{margin-top:22px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
+
+/* rules */
+.rules-wrap{padding:34px 0 60px;max-width:820px}
+.rules-wrap h1{font-size:clamp(30px,5vw,46px);text-transform:uppercase;margin-bottom:10px}
+.rules-wrap .lead{margin-top:0}
+.rule-grid{display:grid;gap:12px;margin:24px 0}
+.rule{display:grid;grid-template-columns:46px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.rule-num{font-family:var(--font-head);font-size:26px;color:var(--accent);line-height:1}
+.rule h2{font-size:17px;margin-bottom:4px;font-family:var(--font-body)}
+.rule p{margin:0;color:#b7c2d3;font-size:14.5px}
+.rules-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{color:var(--muted);font-size:13px;border-left:2px solid var(--line);padding-left:12px;margin-top:22px}
+
+/* dialog */
+.dialog{
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);
+  padding:0;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 28px);
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+.dialog::backdrop{background:rgba(5,8,13,.72);backdrop-filter:blur(3px)}
+.dialog-inner{padding:22px 24px 20px}
+.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.dialog-head h2{font-size:24px}
+.dialog-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.close-x{background:var(--bg-soft);border:1px solid var(--line-soft);color:var(--muted);width:32px;height:32px;border-radius:9px;font-size:18px;line-height:1;flex:none}
+.close-x:hover{color:var(--text)}
+.type-group{border:0;padding:0;margin:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.type-group legend{font-size:13px;font-weight:600;color:#b7c2d3;margin-bottom:6px;padding:0}
+.type-opt{position:relative}
+.type-opt input{position:absolute;opacity:0;inset:0}
+.type-opt span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13.5px;color:#b7c2d3;cursor:pointer}
+.type-opt input:checked + span{background:var(--accent-soft);border-color:rgba(255,106,61,.55);color:var(--text)}
+.type-opt input:focus-visible + span{outline:2px solid var(--mint);outline-offset:2px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:#b7c2d3;margin:4px 0 10px}
+.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.link-btn{background:none;border:0;padding:0;color:var(--mint);text-decoration:underline;font-size:inherit}
+.error{color:var(--danger);font-size:13.5px;margin:6px 0 0}
+.dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}
+
+/* footer + toast */
+.site-footer{border-top:1px solid var(--line-soft);margin-top:10px}
+.footer-inner{max-width:1220px;margin:0 auto;padding:20px 22px 30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+.footer-inner button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0;font-size:13px}
+.footer-inner button:hover{color:var(--text)}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:#edf3fb;color:#0c0f15;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 30px);
+}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1020px){
+  .layout{grid-template-columns:200px minmax(0,1fr)}
+  .rail{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero{grid-template-columns:1fr;align-items:start}
+  .server-card{max-width:560px}
+}
+@media (max-width:760px){
+  .header-inner{padding:10px 16px;gap:10px;flex-wrap:wrap}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto}
+  .wrap{padding:0 16px}
+  .hero{padding:30px 0 22px;gap:22px}
+  .lead{font-size:15.5px}
+  .layout{grid-template-columns:1fr;gap:18px}
+  .cats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .cats h2{width:100%;margin-bottom:2px}
+  .cat-btn{width:auto;margin:0;padding:7px 11px}
+  .side-note{display:none}
+  .rail{grid-template-columns:1fr}
+  .search input{width:100%}
+  .feed-tools{width:100%}
+  .search{flex:1 1 160px}
+  .topic-card{padding:14px}
+  .topic-count{display:none}
+  .topic-full{padding:20px 17px}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .dialog-inner{padding:18px 16px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#feedTitle">Перейти к списку тем</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" data-nav="forum" aria-label="ViceGrief Forum — на главную">
+      <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="8" fill="#1a2130" stroke="#2f3a50" />
+        <rect x="8" y="9" width="5" height="18" fill="#ff6a3d" />
+        <rect x="13" y="9" width="4" height="5" fill="#ff6a3d" />
+        <rect x="17" y="14" width="2" height="8" fill="#ff6a3d" />
+        <rect x="19" y="9" width="4" height="5" fill="#e9edf3" />
+        <rect x="23" y="8" width="5" height="19" fill="#e9edf3" />
+        <rect x="5" y="27" width="9" height="3" fill="#63dfc0" />
+      </svg>
+      <span class="brand-name">ViceGrief<small>forum</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <button class="nav-btn is-active" type="button" data-nav="forum">Форум</button>
+      <button class="nav-btn" type="button" data-nav="rules">Правила</button>
+      <button class="nav-btn" type="button" data-nav="apps">Заявки</button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm" type="button" data-open-apply="">Новая заявка</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="forumView" class="view" aria-label="Форум">
+    <div class="hero">
+      <div>
+        <p class="kicker">Демо-версия · Minecraft 1.21.11 · Java</p>
+        <h1>Форум <span class="hl">ViceGrief</span></h1>
+        <p class="lead">Новости сервера, заявки в стафф и на разбан, помощь и разговоры обо всём, что происходит в игре.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-open-apply="">Подать заявку</button>
+          <button class="btn btn-ghost" type="button" data-nav="rules">Правила форума</button>
+        </div>
+      </div>
+      <aside class="server-card" aria-label="Информация о сервере">
+        <div class="server-top"><span class="status-dot" aria-hidden="true"></span>Сервер ViceGrief</div>
+        <div class="server-ip">
+          <code>vicegrief.p7z.ru</code>
+          <button class="btn btn-ghost btn-sm" id="copyIp" type="button">Копировать IP</button>
+        </div>
+        <div class="server-meta"><span>Java 1.21.11</span><span>Сезон: зима 2026</span></div>
+        <div class="server-links">
+          <a href="https://vicegrief.mydonate.io/rules" target="_blank" rel="noopener">Правила сервера</a>
+          <a href="https://vicegrief.mydonate.io" target="_blank" rel="noopener">Магазин</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="layout">
+      <aside class="cats" aria-label="Разделы форума">
+        <h2>Разделы</h2>
+        <div id="catList" role="group" aria-label="Фильтр по разделам"></div>
+        <div class="side-note">
+          <strong>Как подать заявку</strong>
+          <p>Нажмите «Новая заявка», заполните форму — тема сразу появится в разделе «Заявки».</p>
+        </div>
+      </aside>
+
+      <section class="feed" aria-labelledby="feedTitle" id="feed">
+        <div class="feed-head">
+          <div>
+            <h2 id="feedTitle">Все темы</h2>
+            <p class="muted" id="feedDesc">Всё, что обсуждают на форуме</p>
+          </div>
+          <div class="feed-tools">
+            <label class="search">
+              <span class="sr-only">Поиск по темам</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5 21 21" /></svg>
+              <input id="searchInput" type="search" placeholder="Поиск по темам…" autocomplete="off">
+            </label>
+            <label class="sort">
+              <span class="sr-only">Сортировка тем</span>
+              <select id="sortSelect">
+                <option value="new">Сначала новые</option>
+                <option value="popular">Сначала популярные</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div id="topicsList" class="topics"></div>
+      </section>
+
+      <aside class="rail" aria-label="Сводка">
+        <div class="rail-card">
+          <h2>Сейчас на форуме</h2>
+          <dl class="stats">
+            <div><dt>Тем</dt><dd id="statTopics">0</dd></div>
+            <div><dt>Ответов</dt><dd id="statReplies">0</dd></div>
+            <div><dt>Разделов</dt><dd id="statCats">4</dd></div>
+            <div><dt>Заявок</dt><dd id="statApps">0</dd></div>
+          </dl>
+        </div>
+        <div class="rail-card">
+          <h2>Памятка новичку</h2>
+          <ol>
+            <li>Прочитайте <button class="link-btn" type="button" data-nav="rules">правила форума</button>.</li>
+            <li>Заявки публикуйте только в разделе «Заявки».</li>
+            <li>Пишите по делу: ник, время, описание ситуации.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="rulesView" class="view" aria-label="Правила форума" hidden>
+    <div class="rules-wrap">
+      <button class="back-link" type="button" data-nav="forum">← Вернуться на форум</button>
+      <p class="kicker">Демо-текст · заменим на ваши правила</p>
+      <h1>Правила форума</h1>
+      <p class="lead">Коротко о том, как общаться на ViceGrief Forum, чтобы всем было комфортно.</p>
+      <div class="rule-grid">
+        <article class="rule"><span class="rule-num">01</span><div><h2>Уважение к участникам</h2><p>Без оскорблений, травли, угроз и разжигания конфликтов. Спорьте о идеях, а не переходите на личности.</p></div></article>
+        <article class="rule"><span class="rule-num">02</span><div><h2>Заявки и жалобы — по разделам</h2><p>Заявки в стафф, разбан и жалобы публикуйте в разделе «Заявки». Указывайте ник, время и факты: так модераторы быстрее примут решение.</p></div></article>
+        <article class="rule"><span class="rule-num">03</span><div><h2>Без спама и рекламы</h2><p>Не дублируйте темы, не публикуйте рекламу сторонних серверов и ссылки без объяснения, зачем они нужны.</p></div></article>
+        <article class="rule"><span class="rule-num">04</span><div><h2>Личные данные</h2><p>Не выкладывайте чужие имена, адреса, номера телефонов и переписки без согласия. Свои контакты указывайте только для связи по заявке.</p></div></article>
+        <article class="rule"><span class="rule-num">05</span><div><h2>Решения модерации</h2><p>Не спорьте с модератором в теме — задайте вопрос в личном сообщении или в разделе «Помощь». Решения администрации окончательные.</p></div></article>
+      </div>
+      <div class="rules-links">
+        <a class="btn btn-ghost" href="https://vicegrief.mydonate.io/rules" target="_blank" rel="noopener">Правила игрового сервера</a>
+        <button class="btn btn-primary" type="button" data-nav="forum">Понятно, вернуться к темам</button>
+      </div>
+      <p class="note">Это демонстрационный текст для прототипа. Завтра заменим его на действующие правила ViceGrief и добавим страницы согласия при регистрации.</p>
+    </div>
+  </section>
+
+  <section id="topicView" class="view" aria-label="Тема форума" hidden>
+    <button class="back-link" type="button" id="backToFeed">← Назад к темам</button>
+    <article class="topic-full">
+      <span id="topicCat" class="badge"></span>
+      <h1 id="topicTitle"></h1>
+      <div class="meta" id="topicMeta"></div>
+      <div class="topic-body" id="topicBody"></div>
+    </article>
+    <section class="replies" aria-labelledby="repliesTitle">
+      <h2 id="repliesTitle">Ответы <span id="replyCount"></span></h2>
+      <div id="repliesList" class="reply-list"></div>
+      <form id="replyForm" class="reply-form" novalidate>
+        <h3>Ответить в теме</h3>
+        <div class="field">
+          <label for="replyAuthor">Имя</label>
+          <input id="replyAuthor" maxlength="24" placeholder="Гость" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="replyText">Сообщение</label>
+          <textarea id="replyText" rows="3" maxlength="1200" placeholder="Напишите ответ…" required aria-describedby="replyError"></textarea>
+          <p class="error" id="replyError" hidden></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Отправить ответ</button>
+      </form>
+      <p class="locked-note" id="lockedNote" hidden>Тема закрыта: это шаблон или объявление, отвечать в ней нельзя.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>ViceGrief Forum · демо-прототип. Темы и ответы хранятся только в вашем браузере.</span>
+    <button type="button" id="resetDemo">Сбросить демо-данные</button>
+  </div>
+</footer>
+
+<dialog id="applyDialog" class="dialog" aria-labelledby="applyTitle">
+  <div class="dialog-inner">
+    <form id="applyForm" novalidate>
+      <div class="dialog-head">
+        <div>
+          <h2 id="applyTitle">Новая заявка</h2>
+          <p>Заполните поля — заявка появится в разделе «Заявки».</p>
+        </div>
+        <button class="close-x" type="button" data-close-apply="" aria-label="Закрыть окно заявки">×</button>
+      </div>
+      <fieldset class="type-group">
+        <legend>Тип заявки</legend>
+        <label class="type-opt"><input type="radio" name="applyType" value="В стафф" checked><span>В стафф</span></label>
+        <label class="type-opt"><input type="radio" name="applyType" value="На разбан"><span>На разбан</span></label>
+        <label class="type-opt"><input type="radio" name="applyType" value="Жалоба"><span>Жалоба</span></label>
+      </fieldset>
+      <div class="form-row">
+        <div class="field">
+          <label for="applyNick">Ник в игре</label>
+          <input id="applyNick" name="nick" maxlength="20" autocomplete="off" placeholder="Например, PipkaBoss">
+        </div>
+        <div class="field">
+          <label for="applyAge">Возраст</label>
+          <input id="applyAge" name="age" type="number" min="10" max="99" inputmode="numeric" placeholder="16">
+        </div>
+      </div>
+      <div class="field">
+        <label for="applyContact">Discord или Telegram</label>
+        <input id="applyContact" name="contact" maxlength="60" autocomplete="off" placeholder="name#0000 или @name">
+      </div>
+      <div class="field">
+        <label for="applyAbout">Расскажите о себе или опишите ситуацию</label>
+        <textarea id="applyAbout" name="about" rows="4" maxlength="800" placeholder="Опыт игры, чем полезны серверу или что случилось…"></textarea>
+      </div>
+      <label class="check">
+        <input id="applyAgree" name="agree" type="checkbox">
+        <span>Согласен(на) с <button class="link-btn" type="button" data-nav="rules" data-close-apply="">правилами форума</button></span>
+      </label>
+      <p class="error" id="applyError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close-apply="">Отмена</button>
+        <button class="btn btn-primary" type="submit">Опубликовать заявку</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'vicegrief-forum-demo-v1';
+
+  var CATEGORIES = [
+    { id: 'all', title: 'Все темы', desc: 'Всё, что обсуждают на форуме' },
+    { id: 'news', title: 'Новости', desc: 'Обновления, вайпы и события сервера' },
+    { id: 'apps', title: 'Заявки', desc: 'Набор в стафф, разбан и жалобы' },
+    { id: 'help', title: 'Помощь', desc: 'Баги, вопросы и технические проблемы' },
+    { id: 'talk', title: 'Общение', desc: 'Скриншоты, предложения и свободные темы' }
+  ];
+
+  var CAT_TITLES = {};
+  CATEGORIES.forEach(function (c) { CAT_TITLES[c.id] = c.title; });
+
+  var SEED = [
+    {
+      id: 't1', cat: 'news', title: 'Зимний вайп и обновление сервера до 1.21.11',
+      author: 'Администрация', role: 'admin', av: '#ff6a3d', date: '17 дек, 19:40', pinned: true, locked: false, views: 412, tag: 'Обновление',
+      body: 'Сервер переехал на Minecraft 1.21.11 и готовится к зимнему вайпу.\n\nЧто меняется:\n— новый сезон с чистой картой и обновлённым спавном;\n— пересмотрены регионы и экономика;\n— все старые темы с заявками перенесены в архив.\n\nСледите за объявлениями: точное время вайпа и список плагинов опубликуем отдельно.',
+      replies: [
+        { author: 'PipkaBoss', role: 'Игрок', av: '#63dfc0', date: '17 дек, 20:05', text: 'Наконец-то, ждал новый сезон. Спавн будет на том же месте?' },
+        { author: 'Администрация', role: 'admin', av: '#ff6a3d', date: '17 дек, 20:18', text: 'Нет, спавн перенесём на новый сид. Координаты появятся в день вайпа.' },
+        { author: 'Snezhok', role: 'Игрок', av: '#a78bfa', date: '18 дек, 09:12', text: 'А регионы с прошлого сезона как-то компенсируются?' }
+      ]
+    },
+    {
+      id: 't2', cat: 'apps', title: 'Шаблон заявки в стафф: хелпер',
+      author: 'Администрация', role: 'admin', av: '#ff6a3d', date: '16 дек, 12:00', pinned: true, locked: true, views: 289, tag: 'Шаблон',
+      body: 'Заявки в стафф принимаются только по этому шаблону. Скопируйте его в новую тему в разделе «Заявки».\n\n1. Ник в игре и возраст.\n2. Часовой пояс и сколько часов в день бываете онлайн.\n3. Опыт игры в Minecraft и на других серверах.\n4. Почему хотите в стафф и чем будете полезны.\n5. Discord или Telegram для связи.\n6. Подтверждение, что прочитали правила сервера и форума.\n\nЗаявки без шаблона и с недостоверными данными отклоняются.',
+      replies: []
+    },
+    {
+      id: 't3', cat: 'apps', title: '[На рассмотрении] Заявка в стафф — PipkaBoss',
+      author: 'PipkaBoss', role: 'Игрок', av: '#63dfc0', date: '18 дек, 10:24', pinned: false, locked: false, views: 96, tag: 'В стафф',
+      body: '1. PipkaBoss, 17 лет.\n2. Часовой пояс МСК, онлайн 3–4 часа в день по вечерам.\n3. Играю с 1.16, был хелпером на небольшом сервере.\n4. Хочу помогать новичкам и следить за порядком в чате.\n5. Discord: pipkaboss.\n6. С правилами ознакомлен.',
+      replies: [
+        { author: 'Администрация', role: 'admin', av: '#ff6a3d', date: '18 дек, 11:02', text: 'Заявка принята на рассмотрение. Ответ дадим до 20 декабря.' }
+      ]
+    },
+    {
+      id: 't4', cat: 'help', title: 'Лагает на спавне после обновления — что проверить?',
+      author: 'Snezhok', role: 'Игрок', av: '#a78bfa', date: '18 дек, 08:47', pinned: false, locked: false, views: 154, tag: 'Вопрос',
+      body: 'После перехода на 1.21.11 у входа на спавн проседает FPS до 20–30. У остальных так же? Может, дело в шейдерах или в сущностях на площади?',
+      replies: [
+        { author: 'Kaban4ik', role: 'Игрок', av: '#8fb8ff', date: '18 дек, 09:03', text: 'У меня нормально в креативе, а с шейдерами тоже проседает. Попробуй отключить тени.' },
+        { author: 'Snezhok', role: 'Игрок', av: '#a78bfa', date: '18 дек, 09:20', text: 'Спасибо, с тенями правда стало лучше.' }
+      ]
+    },
+    {
+      id: 't5', cat: 'talk', title: 'Скриншоты зимних построек: показываем базы',
+      author: 'Kaban4ik', role: 'Игрок', av: '#8fb8ff', date: '17 дек, 22:10', pinned: false, locked: false, views: 203, tag: 'Скриншоты',
+      body: 'Предлагаю собрать здесь лучшие зимние постройки сезона: базы, мосты, фермы. Описание и координаты — по желанию.',
+      replies: [
+        { author: 'PipkaBoss', role: 'Игрок', av: '#63dfc0', date: '17 дек, 22:44', text: 'Скину свою ледяную башню, как дострою крышу.' }
+      ]
+    },
+    {
+      id: 't6', cat: 'talk', title: 'Предложение: аукцион и налог на регионы',
+      author: 'Snezhok', role: 'Игрок', av: '#a78bfa', date: '16 дек, 18:30', pinned: false, locked: false, views: 177, tag: 'Предложение',
+      body: 'Идея для нового сезона: сделать аукцион между игроками и небольшой налог на регионы, чтобы экономика не стояла на месте. Что думаете?',
+      replies: [
+        { author: 'Kaban4ik', role: 'Игрок', av: '#8fb8ff', date: '16 дек, 19:02', text: 'Аукцион — хорошая идея, а налог лучше не трогать.' }
+      ]
+    },
+    {
+      id: 't7', cat: 'help', title: 'Как перенести регион на новое место?',
+      author: 'PipkaBoss', role: 'Игрок', av: '#63dfc0', date: '15 дек, 14:15', pinned: false, locked: false, views: 88, tag: 'Вопрос',
+      body: 'Хочу перенести базу поближе к новому спавну. Это делает игрок сам или нужно писать в поддержку?',
+      replies: [
+        { author: 'Администрация', role: 'admin', av: '#ff6a3d', date: '15 дек, 15:00', text: 'Подайте заявку в разделе «Заявки» с координатами старого и нового места. Переносим вручную.' }
+      ]
+    }
+  ];
+
+  var state = {
+    view: 'forum',
+    cat: 'all',
+    q: '',
+    sort: 'new',
+    topicId: null,
+    topics: loadTopics()
+  };
+
+  var el = {
+    forumView: document.getElementById('forumView'),
+    rulesView: document.getElementById('rulesView'),
+    topicView: document.getElementById('topicView'),
+    catList: document.getElementById('catList'),
+    feedTitle: document.getElementById('feedTitle'),
+    feedDesc: document.getElementById('feedDesc'),
+    topicsList: document.getElementById('topicsList'),
+    resultCount: document.getElementById('resultCount'),
+    searchInput: document.getElementById('searchInput'),
+    sortSelect: document.getElementById('sortSelect'),
+    statTopics: document.getElementById('statTopics'),
+    statReplies: document.getElementById('statReplies'),
+    statApps: document.getElementById('statApps'),
+    backToFeed: document.getElementById('backToFeed'),
+    topicCat: document.getElementById('topicCat'),
+    topicTitle: document.getElementById('topicTitle'),
+    topicMeta: document.getElementById('topicMeta'),
+    topicBody: document.getElementById('topicBody'),
+    repliesList: document.getElementById('repliesList'),
+    replyCount: document.getElementById('replyCount'),
+    replyForm: document.getElementById('replyForm'),
+    replyAuthor: document.getElementById('replyAuthor'),
+    replyText: document.getElementById('replyText'),
+    replyError: document.getElementById('replyError'),
+    lockedNote: document.getElementById('lockedNote'),
+    applyDialog: document.getElementById('applyDialog'),
+    applyForm: document.getElementById('applyForm'),
+    applyError: document.getElementById('applyError'),
+    toast: document.getElementById('toast')
+  };
+
+  function cloneSeed() { return JSON.parse(JSON.stringify(SEED)); }
+
+  function loadTopics() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) { /* storage unavailable — работаем в памяти */ }
+    return cloneSeed();
+  }
+
+  function saveTopics() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.topics)); } catch (e) { /* ignore */ }
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function nowLabel() {
+    var d = new Date();
+    var day = d.getDate();
+    var months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    var hh = String(d.getHours()).padStart(2, '0');
+    var mm = String(d.getMinutes()).padStart(2, '0');
+    return day + ' ' + months[d.getMonth()] + ', ' + hh + ':' + mm;
+  }
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    el.toast.textContent = message;
+    el.toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('is-visible'); }, 2600);
+  }
+
+  function renderCategories() {
+    var html = '';
+    CATEGORIES.forEach(function (c) {
+      var count = c.id === 'all'
+        ? state.topics.length
+        : state.topics.filter(function (t) { return t.cat === c.id; }).length;
+      html += '<button class="cat-btn" type="button" data-cat="' + c.id + '" aria-pressed="' +
+        (state.cat === c.id ? 'true' : 'false') + '"><span>' + esc(c.title) + '</span><span class="count">' + count + '</span></button>';
+    });
+    el.catList.innerHTML = html;
+  }
+
+  function renderStats() {
+    var replies = state.topics.reduce(function (sum, t) { return sum + (t.replies ? t.replies.length : 0); }, 0);
+    el.statTopics.textContent = String(state.topics.length);
+    el.statReplies.textContent = String(replies);
+    el.statApps.textContent = String(state.topics.filter(function (t) { return t.cat === 'apps'; }).length);
+  }
+
+  function filteredTopics() {
+    var q = state.q.trim().toLowerCase();
+    var list = state.topics.filter(function (t) {
+      if (state.cat !== 'all' && t.cat !== state.cat) return false;
+      if (!q) return true;
+      var haystack = [t.title, t.body, t.author, t.tag || ''].join(' ').toLowerCase();
+      if (haystack.indexOf(q) !== -1) return true;
+      return (t.replies || []).some(function (r) { return (r.text + ' ' + r.author).toLowerCase().indexOf(q) !== -1; });
+    });
+    list.sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      if (state.sort === 'popular') {
+        var pa = a.views + (a.replies ? a.replies.length : 0) * 25;
+        var pb = b.views + (b.replies ? b.replies.length : 0) * 25;
+        return pb - pa;
+      }
+      return 0;
+    });
+    return list;
+  }
+
+  function topicCard(t) {
+    var catTitle = CAT_TITLES[t.cat] || t.cat;
+    var excerpt = String(t.body || '').replace(/\s+/g, ' ').trim();
+    var initial = (t.author || '?').trim().charAt(0).toUpperCase() || '?';
+    var replies = t.replies ? t.replies.length : 0;
+    return '<article class="topic-card' + (t.pinned ? ' is-pinned' : '') + '" data-topic="' + esc(t.id) + '">' +
+      '<div class="topic-main">' +
+        '<div class="topic-tags">' +
+          '<span class="badge badge-' + esc(t.cat) + '">' + esc(catTitle) + '</span>' +
+          (t.pinned ? '<span class="pin">Закреплено</span>' : '') +
+          (t.tag ? '<span class="tag">' + esc(t.tag) + '</span>' : '') +
+        '</div>' +
+        '<h3><button class="topic-link" type="button" data-open-topic="' + esc(t.id) + '">' + esc(t.title) + '</button></h3>' +
+        '<p class="topic-excerpt">' + esc(excerpt) + '</p>' +
+        '<div class="topic-meta">' +
+          '<span class="avatar" style="--av:' + esc(t.av || '#63dfc0') + '" aria-hidden="true">' + esc(initial) + '</span>' +
+          '<span>' + esc(t.author) + '</span><span>·</span><span>' + esc(t.date) + '</span>' +
+          '<span>·</span><span>' + t.views + ' ' + plural(t.views, 'просмотр', 'просмотра', 'просмотров') + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="topic-count" aria-label="' + replies + ' ' + plural(replies, 'ответ', 'ответа', 'ответов') + '"><strong>' + replies + '</strong><span>' +
+        plural(replies, 'ответ', 'ответа', 'ответов') + '</span></div>' +
+    '</article>';
+  }
+
+  function renderFeed() {
+    var cat = CATEGORIES.filter(function (c) { return c.id === state.cat; })[0] || CATEGORIES[0];
+    el.feedTitle.textContent = cat.title;
+    el.feedDesc.textContent = cat.desc;
+
+    var list = filteredTopics();
+    var q = state.q.trim();
+    var count = list.length;
+    el.resultCount.textContent = q
+      ? 'По запросу «' + q + '» найдено: ' + count + ' ' + plural(count, 'тема', 'темы', 'тем')
+      : (count ? count + ' ' + plural(count, 'тема', 'темы', 'тем') : '');
+
+    if (!list.length) {
+      el.topicsList.innerHTML = '<div class="empty"><strong>Ничего не найдено</strong>' +
+        (q ? 'Попробуйте изменить запрос или сбросить фильтр раздела.' : 'В этом разделе пока нет тем — станьте первым.') +
+        '<div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" id="clearFilters">Сбросить фильтры</button></div></div>';
+    } else {
+      el.topicsList.innerHTML = list.map(topicCard).join('');
+    }
+    renderCategories();
+    renderStats();
+  }
+
+  function renderTopic() {
+    var t = state.topics.filter(function (x) { return x.id === state.topicId; })[0];
+    if (!t) { showView('forum'); return; }
+    el.topicCat.className = 'badge badge-' + t.cat;
+    el.topicCat.textContent = CAT_TITLES[t.cat] || t.cat;
+    el.topicTitle.textContent = t.title;
+    var initial = (t.author || '?').trim().charAt(0).toUpperCase() || '?';
+    el.topicMeta.innerHTML =
+      '<span class="avatar" style="--av:' + esc(t.av || '#63dfc0') + '" aria-hidden="true">' + esc(initial) + '</span>' +
+      '<strong>' + esc(t.author) + '</strong><span>·</span><span>' + esc(t.date) + '</span>' +
+      '<span>·</span><span>' + t.views + ' ' + plural(t.views, 'просмотр', 'просмотра', 'просмотров') + '</span>' +
+      (t.tag ? '<span>·</span><span class="tag">' + esc(t.tag) + '</span>' : '');
+    el.topicBody.innerHTML = esc(t.body).replace(/\n/g, '<br>');
+
+    var replies = t.replies || [];
+    el.replyCount.textContent = replies.length ? '· ' + replies.length : '· пока нет';
+    if (!replies.length) {
+      el.repliesList.innerHTML = '<div class="empty" style="padding:18px"><strong>Ответов пока нет</strong>Будьте первым, кто ответит в этой теме.</div>';
+    } else {
+      el.repliesList.innerHTML = replies.map(function (r) {
+        var rinit = (r.author || '?').trim().charAt(0).toUpperCase() || '?';
+        return '<article class="reply"><div class="reply-head">' +
+          '<span class="avatar" style="--av:' + esc(r.av || '#8e9bb0') + '" aria-hidden="true">' + esc(rinit) + '</span>' +
+          '<strong>' + esc(r.author) + '</strong>' +
+          (r.role && r.role !== 'Игрок' ? '<span class="badge">' + esc(r.role === 'admin' ? 'Администрация' : r.role) + '</span>' : '') +
+          '<span>' + esc(r.date) + '</span></div><p>' + esc(r.text) + '</p></article>';
+      }).join('');
+    }
+    el.replyForm.hidden = !!t.locked;
+    el.lockedNote.hidden = !t.locked;
+    el.replyError.hidden = true;
+    el.replyError.textContent = '';
+    el.replyText.removeAttribute('aria-invalid');
+  }
+
+  function setNavActive(name) {
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      var target = btn.getAttribute('data-nav');
+      var active = (name === 'forum' && target === 'forum') || (name === 'rules' && target === 'rules');
+      btn.classList.toggle('is-active', active);
+    });
+  }
+
+  function showView(name) {
+    state.view = name;
+    el.forumView.hidden = name !== 'forum';
+    el.rulesView.hidden = name !== 'rules';
+    el.topicView.hidden = name !== 'topic';
+    setNavActive(name === 'topic' ? 'forum' : name);
+    if (name === 'forum') renderFeed();
+    if (name === 'topic') renderTopic();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function openTopic(id) {
+    state.topicId = id;
+    showView('topic');
+  }
+
+  function openApply() {
+    el.applyError.hidden = true;
+    el.applyError.textContent = '';
+    ['applyNick', 'applyAge', 'applyContact', 'applyAbout'].forEach(function (id) {
+      var input = document.getElementById(id);
+      if (input) input.removeAttribute('aria-invalid');
+    });
+    if (typeof el.applyDialog.showModal === 'function') el.applyDialog.showModal();
+    else el.applyDialog.setAttribute('open', '');
+    var nick = document.getElementById('applyNick');
+    if (nick) setTimeout(function () { nick.focus(); }, 30);
+  }
+
+  function closeApply() {
+    if (typeof el.applyDialog.close === 'function') el.applyDialog.close();
+    else el.applyDialog.removeAttribute('open');
+  }
+
+  function showApplyError(message, fieldId) {
+    el.applyError.textContent = message;
+    el.applyError.hidden = false;
+    if (fieldId) {
+      var field = document.getElementById(fieldId);
+      if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+    }
+  }
+
+  el.catList.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    state.cat = btn.getAttribute('data-cat');
+    renderFeed();
+  });
+
+  el.topicsList.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open-topic]');
+    if (open) { openTopic(open.getAttribute('data-open-topic')); return; }
+    if (e.target.closest('#clearFilters')) {
+      state.cat = 'all'; state.q = ''; el.searchInput.value = ''; renderFeed();
+    }
+  });
+
+  el.searchInput.addEventListener('input', function () {
+    state.q = el.searchInput.value;
+    if (state.view !== 'forum') showView('forum');
+    else renderFeed();
+  });
+
+  el.sortSelect.addEventListener('change', function () {
+    state.sort = el.sortSelect.value;
+    renderFeed();
+  });
+
+  el.backToFeed.addEventListener('click', function () { showView('forum'); });
+
+  el.replyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = state.topics.filter(function (x) { return x.id === state.topicId; })[0];
+    if (!t) return;
+    var text = el.replyText.value.trim();
+    if (!text) {
+      el.replyError.textContent = 'Введите сообщение — пустой ответ отправить нельзя.';
+      el.replyError.hidden = false;
+      el.replyText.setAttribute('aria-invalid', 'true');
+      el.replyText.focus();
+      return;
+    }
+    var author = el.replyAuthor.value.trim() || 'Гость';
+    t.replies = t.replies || [];
+    t.replies.push({ author: author, role: 'Игрок', av: '#63dfc0', date: nowLabel(), text: text });
+    t.views = (t.views || 0) + 1;
+    saveTopics();
+    el.replyText.value = '';
+    el.replyError.hidden = true;
+    el.replyError.textContent = '';
+    el.replyText.removeAttribute('aria-invalid');
+    renderTopic();
+    renderStats();
+    toast('Ответ опубликован');
+  });
+
+  el.applyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nick = document.getElementById('applyNick');
+    var age = document.getElementById('applyAge');
+    var contact = document.getElementById('applyContact');
+    var about = document.getElementById('applyAbout');
+    var agree = document.getElementById('applyAgree');
+    var typeInput = el.applyForm.querySelector('input[name="applyType"]:checked');
+
+    ['applyNick', 'applyAge', 'applyContact', 'applyAbout'].forEach(function (id) {
+      document.getElementById(id).removeAttribute('aria-invalid');
+    });
+
+    var nickVal = nick.value.trim();
+    var ageVal = Number(age.value);
+    var contactVal = contact.value.trim();
+    var aboutVal = about.value.trim();
+
+    if (nickVal.length < 3) return showApplyError('Укажите ник в игре — минимум 3 символа.', 'applyNick');
+    if (!age.value || !isFinite(ageVal) || ageVal < 10 || ageVal > 99) return showApplyError('Укажите возраст числом от 10 до 99.', 'applyAge');
+    if (contactVal.length < 3) return showApplyError('Укажите Discord или Telegram для связи.', 'applyContact');
+    if (aboutVal.length < 15) return showApplyError('Расскажите о себе или опишите ситуацию — хотя бы 15 символов.', 'applyAbout');
+    if (!agree.checked) return showApplyError('Подтвердите согласие с правилами форума.', 'applyAgree');
+
+    var type = typeInput ? typeInput.value : 'В стафф';
+    var topic = {
+      id: 't' + Date.now(),
+      cat: 'apps',
+      title: '[' + type + '] Заявка — ' + nickVal,
+      author: nickVal,
+      role: 'Игрок',
+      av: '#ff6a3d',
+      date: nowLabel(),
+      pinned: false,
+      locked: false,
+      views: 1,
+      tag: type,
+      body: 'Тип заявки: ' + type + '\nНик: ' + nickVal + '\nВозраст: ' + ageVal + '\nСвязь: ' + contactVal + '\n\n' + aboutVal,
+      replies: []
+    };
+    state.topics.unshift(topic);
+    saveTopics();
+    el.applyForm.reset();
+    closeApply();
+    state.cat = 'apps';
+    state.q = '';
+    el.searchInput.value = '';
+    showView('forum');
+    toast('Заявка опубликована в разделе «Заявки»');
+  });
+
+  el.applyDialog.addEventListener('click', function (e) {
+    if (e.target === el.applyDialog) closeApply();
+  });
+
+  document.addEventListener('click', function (e) {
+    var navBtn = e.target.closest('[data-nav]');
+    if (navBtn) {
+      e.preventDefault();
+      if (el.applyDialog.open) closeApply();
+      var target = navBtn.getAttribute('data-nav');
+      if (target === 'rules') showView('rules');
+      else if (target === 'apps') {
+        state.cat = 'apps'; state.q = ''; el.searchInput.value = '';
+        showView('forum');
+      } else {
+        state.cat = 'all'; state.q = ''; el.searchInput.value = '';
+        showView('forum');
+      }
+      return;
+    }
+    if (e.target.closest('[data-open-apply]')) { openApply(); return; }
+    if (e.target.closest('[data-close-apply]')) { closeApply(); return; }
+  });
+
+  document.getElementById('copyIp').addEventListener('click', function () {
+    var ip = 'vicegrief.p7z.ru';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ip).then(function () {
+        toast('IP скопирован: ' + ip);
+      }).catch(function () {
+        toast('Скопируйте вручную: ' + ip);
+      });
+    } else {
+      toast('Скопируйте вручную: ' + ip);
+    }
+  });
+
+  document.getElementById('resetDemo').addEventListener('click', function () {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    state.topics = cloneSeed();
+    state.cat = 'all';
+    state.q = '';
+    state.sort = 'new';
+    el.searchInput.value = '';
+    el.sortSelect.value = 'new';
+    showView('forum');
+    toast('Демо-данные восстановлены');
+  });
+
+  showView('forum');
+})();
+</script>
+</body>
+</html>
